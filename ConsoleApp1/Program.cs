@@ -18,6 +18,46 @@ namespace consoleApp
             List<int> intlist = new List<int>() { 1, 2, 3 };
             int x = intlist[2];
             Console.WriteLine(x);
+
+            Student stu = new Student();
+            stu["math"] = 100;
+            var mathscore = stu["math"];
+            Console.WriteLine(mathscore);
     }
      }
+    class Student
+    {
+
+        private Dictionary<string,int> scoreDictionary = new Dictionary<string,int>();
+            
+        public int? this[string subject]
+        {
+            get 
+            {
+                if (this.scoreDictionary.ContainsKey(subject))
+                {
+                    return this.scoreDictionary[subject];
+                 }
+                 else
+                {
+                    return null;
+                 }
+            }
+            set 
+            {
+                 if(value.HasValue==false)
+                 {
+                    throw new Exception("Score cannot be null.");
+                 }
+                 if(this.scoreDictionary.ContainsKey(subject))
+                 {
+                    this.scoreDictionary[subject] = value.Value;
+                 }
+                else
+                {
+                    this.scoreDictionary.Add(subject, value.Value);
+                 }
+            }
+        }
+    }
 }
